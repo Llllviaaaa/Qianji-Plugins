@@ -1,0 +1,51 @@
+{
+  "name": "dsh-prime-memory",
+  "version": "0.2.2",
+  "type": "module",
+  "description": "保存项目笔记，根据当前问题召回相关内容，减少无关笔记的干扰。",
+  "author": "千机",
+  "keywords": [
+    "记忆库",
+    "笔记",
+    "召回",
+    "中文",
+    "偏好",
+    "Prime",
+    "Memory",
+    "DeepSeek Harness",
+    "dsh-prime-memory"
+  ],
+  "qianji": {
+    "id": "dsh-prime-memory",
+    "name": "Prime Memory",
+    "host": "./index.ts",
+    "client": "./client.tsx",
+    "targets": [
+      "agent"
+    ],
+    "inject": [
+      "tools",
+      "rpc",
+      "hostInfo",
+      "sessions",
+      "ui",
+      "systemPrompt",
+      "commands",
+      "llm"
+    ],
+    "description": "保存项目笔记，根据当前问题召回相关内容，减少无关笔记的干扰。"
+  },
+  "market": {
+    "kind": "market",
+    "category": "记忆",
+    "capabilities": [
+      "手动管理项目笔记",
+      "中文关键词召回",
+      "按会话控制记忆"
+    ],
+    "minHostVersion": "0.4.2",
+    "usage": "从侧栏进入「记忆库」，点击「新建笔记」，核对内容后确认保存。在会话输入框旁点「记忆」选择使用范围。自动功能默认关闭。开启后，所选笔记或会话片段可能随请求发送给模型并产生用量。",
+    "changelog": "改进中文标题、低频词和长问题末尾词的匹配。弱匹配可不召回，完全重复的内容可用引用代替。",
+    "publishedAt": "2026-12-12"
+  }
+}

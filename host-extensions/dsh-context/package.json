@@ -1,0 +1,115 @@
+{
+  "name": "dsh-context",
+  "version": "0.3.2",
+  "type": "module",
+  "description": "查看对话用量、请求结构和编队活动，区分估算与模型报告的数据。",
+  "author": "千机",
+  "keywords": [
+    "上下文",
+    "用量",
+    "编队",
+    "统计",
+    "Token",
+    "缓存",
+    "Fleet",
+    "DeepSeek Harness",
+    "dsh-context"
+  ],
+  "qianji": {
+    "id": "dsh-context",
+    "name": "上下文洞察",
+    "description": "查看对话用量、请求结构和编队活动，区分估算与模型报告的数据。",
+    "host": "./index.ts",
+    "client": "./client.tsx",
+    "targets": [
+      "agent"
+    ],
+    "inject": [
+      "rpc",
+      "commands",
+      "sessions",
+      "llm"
+    ],
+    "defaultConfig": {
+      "recentSessions": 30,
+      "defaultRange": 30,
+      "timelineMode": "total",
+      "contextTab": true,
+      "contextSidebar": true,
+      "fleetTab": true,
+      "insightsPage": true,
+      "captureRequests": true
+    },
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "contextTab": {
+          "type": "boolean",
+          "title": "显示会话顶部的上下文入口",
+          "default": true
+        },
+        "contextSidebar": {
+          "type": "boolean",
+          "title": "显示右工作台的上下文面板",
+          "default": true
+        },
+        "fleetTab": {
+          "type": "boolean",
+          "title": "显示会话顶部的编队入口",
+          "default": true
+        },
+        "insightsPage": {
+          "type": "boolean",
+          "title": "显示上下文洞察页面",
+          "default": true
+        },
+        "captureRequests": {
+          "type": "boolean",
+          "title": "捕获请求结构（仅内存）",
+          "default": true
+        },
+        "defaultRange": {
+          "type": "integer",
+          "title": "洞察默认天数",
+          "enum": [
+            1,
+            7,
+            30
+          ],
+          "default": 30
+        },
+        "timelineMode": {
+          "type": "string",
+          "title": "时间线默认显示",
+          "enum": [
+            "total",
+            "delta"
+          ],
+          "default": "total"
+        },
+        "recentSessions": {
+          "type": "integer",
+          "title": "近期会话上限",
+          "description": "工作台显示的未归档会话数量，不含侧聊。",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 200
+        }
+      }
+    }
+  },
+  "market": {
+    "kind": "market",
+    "category": "上下文",
+    "capabilities": [
+      "查看单次请求",
+      "按时间汇总用量",
+      "查看编队"
+    ],
+    "minHostVersion": "0.4.2",
+    "usage": "从侧栏进入「上下文洞察」，点击「加载近期用量」补读本地会话。也可在会话顶部点「上下文」或「编队」，或输入 /context 查看当前会话。历史统计仅覆盖已加载的可用日志。",
+    "changelog": "改为在历史折叠后取样，补充日志覆盖范围和未知项提示。请求列表增量加载，页面隐藏时暂停轮询。",
+    "publishedAt": "2026-12-12"
+  },
+  "license": "Apache-2.0"
+}

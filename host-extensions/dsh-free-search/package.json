@@ -1,0 +1,48 @@
+{
+  "name": "dsh-free-search",
+  "version": "0.3.2",
+  "type": "module",
+  "description": "选择公开网页搜索引擎，按相关性合并结果，支持顺序回退和多引擎查询。",
+  "author": "千机",
+  "keywords": [
+    "网页",
+    "搜索",
+    "引擎",
+    "Auto",
+    "Multi",
+    "Bing",
+    "关键词",
+    "DeepSeek Harness",
+    "dsh-free-search"
+  ],
+  "qianji": {
+    "id": "dsh-free-search",
+    "name": "免费搜索",
+    "host": "./index.ts",
+    "inject": [
+      "tools",
+      "commands",
+      "rpc",
+      "ui"
+    ],
+    "targets": [
+      "agent"
+    ],
+    "client": "./client.tsx",
+    "description": "选择公开网页搜索引擎，按相关性合并结果，支持顺序回退和多引擎查询。"
+  },
+  "market": {
+    "kind": "market",
+    "category": "搜索与资料",
+    "capabilities": [
+      "选择引擎",
+      "确认关键词与接收方",
+      "去重和排序"
+    ],
+    "minHostVersion": "0.4.2",
+    "usage": "点击侧栏「免费搜索」，先选择并保存引擎，再进入「查询与测试」。只输入可公开的关键词，核对接收引擎后确认发送。部分引擎需要凭据或可能收费。只读模式限制模型发起的查询。",
+    "changelog": "优化弱匹配结果的回退和多引擎排序。模型工具统一为 free_web_search，旧脚本请从 web_search 迁移。保留 /free-search 和 /free-search-engine。",
+    "publishedAt": "2026-12-12"
+  },
+  "license": "MIT"
+}
