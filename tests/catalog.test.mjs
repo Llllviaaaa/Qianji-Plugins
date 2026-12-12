@@ -19,11 +19,13 @@ test("全量重新生成结果与发布文件逐字节相符，发现过期文�
   stale.set("index.json", "{}");
   assert.throws(() => syncArtifacts(root, stale, false), /已过期/);
   assert.equal(index.schemaVersion, 1);
-  assert.deepEqual(index.items.map(item => item.id), readdirSync(resolve(root, "extensions")).sort());
+  assert.deepEqual(index.items.map(item => item.id), [
+    ...readdirSync(resolve(root, "extensions")), ...readdirSync(resolve(root, "host-extensions")),
+  ].sort());
   assert.deepEqual(index.items.map(item => item.id + ".png").sort(), readdirSync(resolve(root, "screenshots")).sort());
 });
 
-for (const item of index.items) {
+for (const item of index.items.filter(item => item.source.type === "bundle")) {
   test(item.id + " 索引、截图、包内清单、源码和摘要一一对应", () => {
     const { source, id, screenshots, targets, kind, version } = item;
     assert.equal(source.type, "bundle");

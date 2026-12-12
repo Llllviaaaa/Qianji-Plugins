@@ -12,7 +12,7 @@ Fork [Qianji-Plugins](https://github.com/Llllviaaaa/Qianji-Plugins)，从最新 
 | 按工作区保存内容 | [便笺板](extensions/quick-notes) |
 | 浅色或暗色主题 | [青瓷](extensions/theme-porcelain)、[夜港](extensions/theme-night-harbor) |
 
-参考[千机插件开发指南](https://github.com/Llllviaaaa/Qianji/blob/master/skills/qianji-plugin-development/SKILL.md)了解公开 SDK、插槽、样式和调试方法。仓库只分发客户端代码，暂不收录 Host 入口、安装脚本、外部依赖和压缩后的不透明代码。它们需要不同的运行与审查流程。
+参考[千机插件开发指南](https://github.com/Llllviaaaa/Qianji/blob/master/skills/qianji-plugin-development/SKILL.md)了解公开 SDK、插槽、样式和调试方法。普通投稿通过静态包渠道分发客户端代码，暂不收录 Host 入口、安装脚本、外部依赖和压缩后的不透明代码。维护者发布含 Host 的插件时，请遵循[固定提交发布流程](CATALOG.md#host-插件的固定提交)，单独审查后台执行和数据访问。
 
 ## 2. 写好清单与界面
 
@@ -32,7 +32,7 @@ Fork [Qianji-Plugins](https://github.com/Llllviaaaa/Qianji-Plugins)，从最新 
 
 ## 4. 生成安装包并提交 PR
 
-需要 Node.js 22.18 或更新版本。无需安装 npm 依赖。在仓库根目录执行以下命令。
+请用 Git 完整克隆仓库并使用 Node.js 22.18 或更新版本。无需安装 npm 依赖。在仓库根目录执行以下命令。
 
 ```sh
 npm run build

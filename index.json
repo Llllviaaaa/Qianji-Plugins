@@ -3,6 +3,340 @@
   "name": "千机官方插件",
   "items": [
     {
+      "id": "billion-context",
+      "name": "上下文压缩",
+      "version": "0.3.2",
+      "description": "把已完成的对话折叠成摘要，保留有效区间的原文还原入口。",
+      "author": "千机",
+      "category": "上下文",
+      "keywords": [
+        "ACP",
+        "历史",
+        "长对话",
+        "折叠",
+        "摘要",
+        "还原",
+        "DeepSeek Harness",
+        "billion-context"
+      ],
+      "capabilities": [
+        "查看上下文用量",
+        "按区间压缩",
+        "还原有效折叠"
+      ],
+      "targets": [
+        "agent"
+      ],
+      "minHostVersion": "0.4.2",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/1316cf3f59cd6f8517ddacc266d898863ed6f9ee/host-extensions/billion-context",
+      "kind": "market",
+      "usage": "在会话顶部打开「ACP Context」，先查看当前用量。请助手把已结束的任务折叠成摘要，需要时再还原。原生压缩覆盖的旧区间可能无法恢复。工作流参考 ranxianglei/billion-context 0.1.218。",
+      "screenshots": [
+        "./screenshots/billion-context.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "保留状态、压缩和还原三个常用工具，其余历史管理工具按需加载。标记原生压缩覆盖的记录。",
+      "source": {
+        "type": "github",
+        "repository": "Llllviaaaa/Qianji-Plugins",
+        "commit": "1316cf3f59cd6f8517ddacc266d898863ed6f9ee",
+        "path": "host-extensions/billion-context"
+      }
+    },
+    {
+      "id": "cc-safety-net",
+      "name": "执行前安全网",
+      "version": "0.2.0",
+      "description": "在工具执行前检查命令与受保护的文件路径，提示拦截原因。",
+      "author": "千机",
+      "category": "工具与安全",
+      "keywords": [
+        "命令",
+        "安全",
+        "敏感路径",
+        "拦截",
+        "Safety",
+        "Net",
+        "DeepSeek Harness",
+        "cc-safety-net"
+      ],
+      "capabilities": [
+        "执行前检查",
+        "配置保护路径",
+        "切换检查策略"
+      ],
+      "targets": [
+        "agent"
+      ],
+      "minHostVersion": "0.4.2",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/1316cf3f59cd6f8517ddacc266d898863ed6f9ee/host-extensions/cc-safety-net",
+      "kind": "market",
+      "usage": "从「扩展插件」打开执行前安全网的设置，选择检查策略并填写需要保护的路径。启用后在工具调用前自动检查。规则有覆盖范围，请继续使用千机原有的权限与确认机制。",
+      "screenshots": [
+        "./screenshots/cc-safety-net.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "首次上架千机适配版，保留已有拦截规则。支持原生读取和 Ops 工具共用路径策略。",
+      "source": {
+        "type": "github",
+        "repository": "Llllviaaaa/Qianji-Plugins",
+        "commit": "1316cf3f59cd6f8517ddacc266d898863ed6f9ee",
+        "path": "host-extensions/cc-safety-net"
+      }
+    },
+    {
+      "id": "dsh-context",
+      "name": "上下文洞察",
+      "version": "0.3.2",
+      "description": "查看对话用量、请求结构和编队活动，区分估算与模型报告的数据。",
+      "author": "千机",
+      "category": "上下文",
+      "keywords": [
+        "上下文",
+        "用量",
+        "编队",
+        "统计",
+        "Token",
+        "缓存",
+        "Fleet",
+        "DeepSeek Harness",
+        "dsh-context"
+      ],
+      "capabilities": [
+        "查看单次请求",
+        "按时间汇总用量",
+        "查看编队"
+      ],
+      "targets": [
+        "agent"
+      ],
+      "minHostVersion": "0.4.2",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/1316cf3f59cd6f8517ddacc266d898863ed6f9ee/host-extensions/dsh-context",
+      "kind": "market",
+      "usage": "从侧栏进入「上下文洞察」，点击「加载近期用量」补读本地会话。也可在会话顶部点「上下文」或「编队」，或输入 /context 查看当前会话。历史统计仅覆盖已加载的可用日志。",
+      "screenshots": [
+        "./screenshots/dsh-context.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "改为在历史折叠后取样，补充日志覆盖范围和未知项提示。请求列表增量加载，页面隐藏时暂停轮询。",
+      "source": {
+        "type": "github",
+        "repository": "Llllviaaaa/Qianji-Plugins",
+        "commit": "1316cf3f59cd6f8517ddacc266d898863ed6f9ee",
+        "path": "host-extensions/dsh-context"
+      }
+    },
+    {
+      "id": "dsh-free-search",
+      "name": "免费搜索",
+      "version": "0.3.2",
+      "description": "选择公开网页搜索引擎，按相关性合并结果，支持顺序回退和多引擎查询。",
+      "author": "千机",
+      "category": "搜索与资料",
+      "keywords": [
+        "网页",
+        "搜索",
+        "引擎",
+        "Auto",
+        "Multi",
+        "Bing",
+        "关键词",
+        "DeepSeek Harness",
+        "dsh-free-search"
+      ],
+      "capabilities": [
+        "选择引擎",
+        "确认关键词与接收方",
+        "去重和排序"
+      ],
+      "targets": [
+        "agent"
+      ],
+      "minHostVersion": "0.4.2",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/1316cf3f59cd6f8517ddacc266d898863ed6f9ee/host-extensions/dsh-free-search",
+      "kind": "market",
+      "usage": "点击侧栏「免费搜索」，先选择并保存引擎，再进入「查询与测试」。只输入可公开的关键词，核对接收引擎后确认发送。部分引擎需要凭据或可能收费。只读模式限制模型发起的查询。",
+      "screenshots": [
+        "./screenshots/dsh-free-search.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "优化弱匹配结果的回退和多引擎排序。模型工具统一为 free_web_search，旧脚本请从 web_search 迁移。保留 /free-search 和 /free-search-engine。",
+      "source": {
+        "type": "github",
+        "repository": "Llllviaaaa/Qianji-Plugins",
+        "commit": "1316cf3f59cd6f8517ddacc266d898863ed6f9ee",
+        "path": "host-extensions/dsh-free-search"
+      }
+    },
+    {
+      "id": "dsh-mnemon",
+      "name": "记忆系统",
+      "version": "0.2.2",
+      "description": "按项目和空间整理记忆，查看每次回复引用的来源、版本与回执。",
+      "author": "千机",
+      "category": "记忆",
+      "keywords": [
+        "Mnemon",
+        "空间",
+        "记忆",
+        "档案",
+        "回执",
+        "版本",
+        "来源",
+        "DeepSeek Harness",
+        "dsh-mnemon"
+      ],
+      "capabilities": [
+        "配置记忆空间",
+        "保存回复草稿",
+        "核对引用来源"
+      ],
+      "targets": [
+        "agent"
+      ],
+      "minHostVersion": "0.4.2",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/1316cf3f59cd6f8517ddacc266d898863ed6f9ee/host-extensions/dsh-mnemon",
+      "kind": "market",
+      "usage": "从侧栏打开「记忆系统」，选择工作区与会话。点回复旁的存入按钮，检查草稿后确认保存。记忆在本地管理，启用注入后所选内容会随请求发给模型。可在页面管理来源、版本和使用范围。",
+      "screenshots": [
+        "./screenshots/dsh-mnemon.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "完全重复的已授权正文可改为引用，保留来源和版本信息。不同项目和不同授权范围仍独立。",
+      "source": {
+        "type": "github",
+        "repository": "Llllviaaaa/Qianji-Plugins",
+        "commit": "1316cf3f59cd6f8517ddacc266d898863ed6f9ee",
+        "path": "host-extensions/dsh-mnemon"
+      }
+    },
+    {
+      "id": "dsh-ops",
+      "name": "高性能文件与检索",
+      "version": "0.2.1",
+      "description": "按文件分配预览空间，批量查看工作区文件，标出搜索未覆盖的内容。",
+      "author": "千机",
+      "category": "开发工具",
+      "keywords": [
+        "Ops",
+        "文件",
+        "搜索",
+        "批读",
+        "预览",
+        "工作区",
+        "代码",
+        "DeepSeek Harness",
+        "dsh-ops"
+      ],
+      "capabilities": [
+        "批量预览",
+        "按行读取",
+        "有范围限制的文本搜索"
+      ],
+      "targets": [
+        "agent"
+      ],
+      "minHostVersion": "0.4.2",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/1316cf3f59cd6f8517ddacc266d898863ed6f9ee/host-extensions/dsh-ops",
+      "kind": "market",
+      "usage": "在 Agent 会话中给出多个工作区内的文件名，让助手用 ops_read_many 批量预览。需要继续查找或按行读取时，可按需加载 ops-files。请留意跳过、截断和续读提示。工具只读，结果会进入模型上下文。",
+      "screenshots": [
+        "./screenshots/dsh-ops.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "调整批读配额，避免大文件占满预览空间。按原因统计跳过项，并将扩展检索工具改为按需加载。",
+      "source": {
+        "type": "github",
+        "repository": "Llllviaaaa/Qianji-Plugins",
+        "commit": "1316cf3f59cd6f8517ddacc266d898863ed6f9ee",
+        "path": "host-extensions/dsh-ops"
+      }
+    },
+    {
+      "id": "dsh-prime-memory",
+      "name": "Prime Memory",
+      "version": "0.2.2",
+      "description": "保存项目笔记，根据当前问题召回相关内容，减少无关笔记的干扰。",
+      "author": "千机",
+      "category": "记忆",
+      "keywords": [
+        "记忆库",
+        "笔记",
+        "召回",
+        "中文",
+        "偏好",
+        "Prime",
+        "Memory",
+        "DeepSeek Harness",
+        "dsh-prime-memory"
+      ],
+      "capabilities": [
+        "手动管理项目笔记",
+        "中文关键词召回",
+        "按会话控制记忆"
+      ],
+      "targets": [
+        "agent"
+      ],
+      "minHostVersion": "0.4.2",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/1316cf3f59cd6f8517ddacc266d898863ed6f9ee/host-extensions/dsh-prime-memory",
+      "kind": "market",
+      "usage": "从侧栏进入「记忆库」，点击「新建笔记」，核对内容后确认保存。在会话输入框旁点「记忆」选择使用范围。自动功能默认关闭。开启后，所选笔记或会话片段可能随请求发送给模型并产生用量。",
+      "screenshots": [
+        "./screenshots/dsh-prime-memory.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "改进中文标题、低频词和长问题末尾词的匹配。弱匹配可不召回，完全重复的内容可用引用代替。",
+      "source": {
+        "type": "github",
+        "repository": "Llllviaaaa/Qianji-Plugins",
+        "commit": "1316cf3f59cd6f8517ddacc266d898863ed6f9ee",
+        "path": "host-extensions/dsh-prime-memory"
+      }
+    },
+    {
+      "id": "dsh-remote",
+      "name": "远程工作区",
+      "version": "0.2.2",
+      "description": "通过本机 OpenSSH 只读浏览远程目录，按文件名筛选并分批搜索文本。",
+      "author": "千机",
+      "category": "开发工具",
+      "keywords": [
+        "远程工作区",
+        "搜索",
+        "SSH",
+        "SFTP",
+        "只读",
+        "服务器",
+        "预览",
+        "DeepSeek Harness",
+        "dsh-remote"
+      ],
+      "capabilities": [
+        "只读 SFTP",
+        "分批检索",
+        "按行预览"
+      ],
+      "targets": [
+        "agent"
+      ],
+      "minHostVersion": "0.4.2",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/1316cf3f59cd6f8517ddacc266d898863ed6f9ee/host-extensions/dsh-remote",
+      "kind": "market",
+      "usage": "先在插件设置中添加主机和目录，确保本机已配置 OpenSSH、公钥认证和已核验的主机密钥。点击侧栏「远程工作区」，选择目标，打开面板后再确认访问。文本搜索每批最多读取 32 个文件，每个文件只查前 64 KiB 的完整行。",
+      "screenshots": [
+        "./screenshots/dsh-remote.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "支持按文件名缩小正文搜索范围。显示扫描进度，可继续搜索下一批并从结果跳到对应行。",
+      "source": {
+        "type": "github",
+        "repository": "Llllviaaaa/Qianji-Plugins",
+        "commit": "1316cf3f59cd6f8517ddacc266d898863ed6f9ee",
+        "path": "host-extensions/dsh-remote"
+      }
+    },
+    {
       "id": "markdown-table",
       "name": "表格转换器",
       "version": "1.0.0",

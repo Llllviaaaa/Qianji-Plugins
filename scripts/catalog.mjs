@@ -4,6 +4,7 @@ import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ensure, safeId, validateManifest, sources, checkScreenshot, MiB } from "./validate.mjs";
+import { hostEntries } from "./host-catalog.mjs";
 
 const script = fileURLToPath(import.meta.url);
 const repository = "https://github.com/Llllviaaaa/Qianji-Plugins";
@@ -41,6 +42,10 @@ export function buildCatalog(base = root) {
       throw new Error(id + " · " + error.message, { cause: error });
     }
   });
+  items.push(...hostEntries(base));
+  items.sort((a, b) => a.id === b.id ? 0 : a.id < b.id ? -1 : 1);
+  ensure(items.length <= 1000 && new Set(items.map(item => item.id)).size === items.length,
+    "插件 ID 不能重复，目录最多包含 1000 项");
   const index = { schemaVersion: 1, name: "千机官方插件", items };
   const data = json(index);
   ensure(Buffer.byteLength(data) <= 3 * MiB, "索引超过 3 MiB");
@@ -52,7 +57,12 @@ export function verifyUpgrades(before, after) {
   const current = new Map(after.items.map(item => [item.id, item]));
   for (const prior of before.items) {
     const next = current.get(prior.id);
-    if (!next || next.source.sha256 === prior.source.sha256) continue;
+    if (!next) continue;
+    const a = prior.source, b = next.source;
+    const unchanged = a.type === "github"
+      ? b.type === "github" && a.repository === b.repository && a.commit === b.commit && a.path === b.path
+      : a.type === b.type && a.sha256 === b.sha256 && a.url === b.url;
+    if (unchanged) continue;
     const old = prior.version.split(".").map(Number);
     const delta = next.version.split(".").map((x, i) => Number(x) - old[i]).find(n => n !== 0);
     ensure(delta > 0, prior.id + " · 变更了安装包，请提高版本号");
