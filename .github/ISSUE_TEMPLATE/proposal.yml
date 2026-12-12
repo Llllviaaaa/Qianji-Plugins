@@ -1,0 +1,20 @@
+name: 讨论插件投稿
+description: 在动手开发或提交 PR 前讨论功能、主题或接口需求
+body:
+  - type: textarea
+    id: use
+    attributes:
+      label: 想解决的问题和使用场景
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: 预计入口与操作步骤
+      description: 请说明是否需要联网、保存数据或访问剪贴板。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 已公开的源码或原型链接（可选）

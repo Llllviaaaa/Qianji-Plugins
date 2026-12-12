@@ -1,0 +1,38 @@
+{
+  "name": "theme-night-harbor",
+  "version": "1.0.0",
+  "description": "以海军蓝铺底，用雾蓝区分面板与输入框。薄荷青突出当前操作，琥珀色保留给提醒。",
+  "author": "千机",
+  "keywords": [
+    "主题",
+    "暗色",
+    "夜间",
+    "夜港",
+    "蓝色",
+    "深色"
+  ],
+  "qianji": {
+    "id": "theme-night-harbor",
+    "name": "夜港",
+    "description": "以海军蓝铺底，用雾蓝区分面板与输入框。薄荷青突出当前操作，琥珀色保留给提醒。",
+    "client": "./client.ts",
+    "targets": [
+      "agent",
+      "bot"
+    ]
+  },
+  "market": {
+    "category": "主题",
+    "capabilities": [
+      "深海蓝底色搭配低饱和青色高亮",
+      "独立调整代码区、对话气泡和浮层的明暗层次",
+      "覆盖 Agent 和 Bot 共用的颜色令牌，不改动字体和布局"
+    ],
+    "kind": "theme",
+    "compatibility": "千机 0.4.1 及以上",
+    "minHostVersion": "0.4.1",
+    "usage": "在主题页选择「夜港」并启用。切换或停用后，千机会移除对应配色。",
+    "publishedAt": "2026-12-12",
+    "changelog": "加入深色夜港配色，调整正文、高亮、代码区与提醒的对比度。"
+  }
+}

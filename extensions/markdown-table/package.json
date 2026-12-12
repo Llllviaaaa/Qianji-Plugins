@@ -1,0 +1,46 @@
+{
+  "name": "markdown-table",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "把从电子表格复制的单元格或 CSV 文本转成 Markdown 表格。先检查列和预览，再一键复制。",
+  "author": "千机",
+  "keywords": [
+    "表格",
+    "转换",
+    "CSV",
+    "TSV",
+    "Markdown",
+    "Excel",
+    "文档"
+  ],
+  "qianji": {
+    "id": "markdown-table",
+    "name": "表格转换器",
+    "description": "把从电子表格复制的单元格或 CSV 文本转成 Markdown 表格。先检查列和预览，再一键复制。",
+    "client": "./client.tsx",
+    "targets": [
+      "agent"
+    ],
+    "contributes": {
+      "slots": [
+        "workbench.panes",
+        "menubar.tools"
+      ]
+    }
+  },
+  "market": {
+    "category": "文本工具",
+    "capabilities": [
+      "自动识别逗号和制表符，支持手动切换",
+      "识别引号内的逗号、双引号和换行",
+      "检查每行列数，转义竖线，保留前导零",
+      "在本机转换，可预览表格或直接复制 Markdown"
+    ],
+    "kind": "market",
+    "compatibility": "千机 0.4.1 及以上",
+    "minHostVersion": "0.4.1",
+    "usage": "从「工具 → 表格转换器」打开，复制一块电子表格并粘贴，选择第一行是否为表头。核对下方预览后，点击「复制 Markdown」。",
+    "publishedAt": "2026-12-12",
+    "changelog": "支持 CSV 和制表符分隔文本的解析、表头切换、预览和 Markdown 复制。"
+  }
+}

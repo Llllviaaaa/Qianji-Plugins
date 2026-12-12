@@ -1,0 +1,38 @@
+{
+  "name": "theme-porcelain",
+  "version": "1.0.0",
+  "description": "浅青灰侧栏衬着温白画布，墨绿标出链接和主要操作。适合白天阅读、整理资料和长文写作。",
+  "author": "千机",
+  "keywords": [
+    "主题",
+    "浅色",
+    "青瓷",
+    "墨绿",
+    "阅读",
+    "写作"
+  ],
+  "qianji": {
+    "id": "theme-porcelain",
+    "name": "青瓷",
+    "description": "浅青灰侧栏衬着温白画布，墨绿标出链接和主要操作。适合白天阅读、整理资料和长文写作。",
+    "client": "./client.ts",
+    "targets": [
+      "agent",
+      "bot"
+    ]
+  },
+  "market": {
+    "category": "主题",
+    "capabilities": [
+      "瓷白主画布、青灰侧栏和深松绿强调色",
+      "分层设计选中项、输入区、浮层和表格",
+      "覆盖 Agent 和 Bot 共用的颜色令牌，不改动字体和布局"
+    ],
+    "kind": "theme",
+    "compatibility": "千机 0.4.1 及以上",
+    "minHostVersion": "0.4.1",
+    "usage": "在主题页选择「青瓷」并启用。切换或停用后，千机会移除对应配色。",
+    "publishedAt": "2026-12-12",
+    "changelog": "加入浅色青瓷配色，统一工作台、对话气泡、链接与状态色。"
+  }
+}

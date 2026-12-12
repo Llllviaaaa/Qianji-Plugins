@@ -1,0 +1,117 @@
+import type { Context } from "@deepseek-ai/cordis";
+
+export const name = "theme-night-harbor-client";
+export const inject = ["styles"];
+
+export function apply(ctx: Context) {
+  // 千机卸载插件时会移除这张样式表。仅修改继承值，保留面板各自的局部样式。
+  ctx.styles.injectGlobal(`
+:where(body) {
+  color-scheme: dark;
+  --qj-bg-app: #111b2a;
+  --qj-bg-canvas: #121e2e;
+  --qj-bg-sidebar: #0b1421;
+  --qj-bg-surface: #18273a;
+  --qj-bg-subtle: #1d3046;
+  --qj-bg-elevated: #22364b;
+  --qj-text-primary: #e5edf6;
+  --qj-text-secondary: #b5c9dc;
+  --qj-text-muted: #a2b7cb;
+  --qj-text-inverse: #0f1926;
+  --qj-brand-primary: #80ded0;
+  --qj-brand-contrast: #082e30;
+  --qj-brand-hover: #9ce8df;
+  --qj-status-success: #8ed7a7;
+  --qj-status-warning: #f1c581;
+  --qj-status-danger: #ff9a94;
+  --qj-status-info: #93c7ff;
+  --qj-bg-hover: rgb(163 211 245 / 7%);
+  --qj-bg-active: rgb(163 211 245 / 13%);
+  --qj-border-subtle: rgb(163 211 245 / 9%);
+  --qj-border-default: rgb(163 211 245 / 16%);
+  --qj-border-strong: rgb(163 211 245 / 28%);
+  --qj-brand-soft: color-mix(in srgb, var(--qj-brand-primary) 13%, transparent);
+  --qj-shadow-sm: 0 1px 3px rgb(0 7 17 / 24%);
+  --qj-shadow-md: 0 10px 32px -8px rgb(0 7 17 / 56%);
+
+  /* 旧版面板的别名在根节点已求值，在此重新关联到主题令牌。 */
+  --app: var(--qj-bg-app);
+  --sidebar-bg: var(--qj-bg-sidebar);
+  --panel: var(--qj-bg-surface);
+  --panel-soft: var(--qj-bg-subtle);
+  --panel-strong: var(--qj-bg-elevated);
+  --hover: var(--qj-bg-hover);
+  --active: var(--qj-bg-active);
+  --border: var(--qj-border-default);
+  --border-strong: var(--qj-border-strong);
+  --text: var(--qj-text-primary);
+  --text-2: var(--qj-text-secondary);
+  --text-3: var(--qj-text-muted);
+  --sidebar-text: var(--qj-text-secondary);
+  --thread-muted: var(--qj-text-muted);
+  --accent: var(--qj-brand-primary);
+  --accent-custom: var(--qj-brand-primary);
+  --accent-text: var(--qj-brand-contrast);
+  --green: var(--qj-status-success);
+  --yellow: var(--qj-status-warning);
+  --red: var(--qj-status-danger);
+  --blue: var(--qj-status-info);
+  --muse-agent-bubble: var(--qj-bg-subtle);
+  --muse-agent-ink: var(--qj-text-primary);
+  --pi-chassis: var(--qj-bg-sidebar);
+  --pi-stage: var(--qj-bg-app);
+  --pi-surface: var(--qj-bg-surface);
+  --pi-surface-soft: var(--qj-bg-subtle);
+  --pi-surface-strong: var(--qj-bg-elevated);
+  --pi-stage-border: var(--qj-border-default);
+  --dsh-claude-canvas: var(--qj-bg-canvas);
+  --dsh-claude-sidebar-canvas: var(--qj-bg-sidebar);
+  --dsh-claude-raised: var(--qj-bg-surface);
+  --dsh-claude-card: var(--qj-bg-surface);
+  --dsh-claude-hover-bg: var(--qj-bg-hover);
+  --dsh-claude-chip: var(--qj-bg-elevated);
+  --dsh-claude-bubble: var(--qj-bg-subtle);
+  --dsh-claude-inline-code-bg: color-mix(in srgb, var(--qj-text-primary) 7%, transparent);
+  --dsh-claude-inline-code-fg: color-mix(in srgb, var(--qj-brand-primary) 76%, var(--qj-text-primary));
+  --dsh-claude-link-underline: color-mix(in srgb, var(--qj-brand-primary) 45%, transparent);
+  --dsh-claude-link-hover: var(--qj-brand-primary);
+  --dsh-claude-code-banner-bg: var(--qj-bg-subtle);
+  --dsh-claude-table-head: var(--qj-bg-subtle);
+  --dsh-claude-scrollbar: color-mix(in srgb, var(--qj-text-muted) 42%, transparent);
+  --dsh-claude-scrollbar-hover: color-mix(in srgb, var(--qj-text-secondary) 65%, transparent);
+  --dsh-claude-inverse-fill: var(--qj-text-primary);
+  --dsh-claude-inverse-ink: var(--qj-bg-app);
+  --dsh-claude-ink-strong: var(--qj-text-primary);
+  --dsh-claude-session-ink: var(--qj-text-secondary);
+  --dsh-claude-input-major: var(--qj-bg-surface);
+  --dsh-claude-border-l1: var(--qj-border-default);
+  --dsh-claude-border-l2: var(--qj-border-strong);
+  --dsh-claude-border-l3: color-mix(in srgb, var(--qj-text-primary) 22%, var(--qj-border-strong));
+  --dsh-claude-caption: var(--qj-text-muted);
+  --popover: var(--qj-bg-surface);
+  --tool-shimmer-base: color-mix(in srgb, var(--qj-text-secondary) 86%, var(--qj-text-primary));
+  --tool-shimmer-peak: var(--qj-brand-primary);
+  --muse-user-bubble: var(--qj-brand-primary);
+  --muse-user-ink: var(--qj-brand-contrast);
+  --muse-soft-fill: var(--qj-bg-hover);
+  --muse-soft-fill-hover: var(--qj-bg-active);
+  --muse-soft-fill-strong: var(--qj-border-default);
+  --muse-divider: var(--qj-border-subtle);
+  --muse-blur-pill-bg: color-mix(in srgb, var(--qj-bg-surface) 92%, transparent);
+  --muse-dialog-bg: var(--qj-bg-surface);
+  --muse-dialog-scrim: rgb(0 7 17 / 52%);
+  --muse-primary-pill-bg: var(--qj-text-primary);
+  --muse-primary-pill-fg: var(--qj-text-inverse);
+  --muse-elevation-pill: var(--qj-shadow-sm);
+  --muse-elevation-popover: var(--qj-shadow-md);
+  --muse-elevation-dialog: var(--qj-shadow-md);
+  --pi-bevel-top: inset 0 1px 0 var(--qj-border-subtle);
+  --pi-grid-dot: var(--qj-border-default);
+  --pi-shadow-stage: var(--qj-shadow-md);
+  --pi-shadow-card: var(--qj-shadow-sm);
+  --pi-shadow-deck: var(--qj-shadow-md);
+  --dsh-claude-link: var(--qj-brand-primary);
+  --dsh-claude-code-block-bg: #0c1624;
+}
+`, "theme-night-harbor");
+}

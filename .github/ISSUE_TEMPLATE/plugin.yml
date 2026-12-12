@@ -1,0 +1,25 @@
+name: 插件或主题问题
+description: 反馈插件的使用、安装、更新或显示问题
+body:
+  - type: markdown
+    attributes:
+      value: 请勿附上密码、密钥、私人对话、项目路径或未经处理的日志。
+  - type: input
+    id: plugin
+    attributes:
+      label: 插件名称或 ID 与版本号
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: 千机版本与操作系统
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重现步骤、实际结果和预期结果
+      description: 如有帮助，可添加一张隐藏了个人资料的截图。
+    validations:
+      required: true

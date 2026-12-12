@@ -1,0 +1,45 @@
+{
+  "name": "quick-notes",
+  "version": "1.0.0",
+  "description": "随手记下当前项目的想法和待办，在工作台按工作区自动保存与查找。",
+  "author": "千机",
+  "keywords": [
+    "便笺",
+    "笔记",
+    "备忘录",
+    "临时",
+    "本地保存",
+    "复制",
+    "待办"
+  ],
+  "qianji": {
+    "id": "quick-notes",
+    "name": "便笺板",
+    "description": "随手记下当前项目的想法和待办，在工作台按工作区自动保存与查找。",
+    "client": "./client.tsx",
+    "targets": [
+      "agent"
+    ],
+    "contributes": {
+      "slots": [
+        "workbench.panes",
+        "menubar.tools"
+      ]
+    }
+  },
+  "market": {
+    "category": "效率工具",
+    "capabilities": [
+      "从「工具 → 便笺板」打开，按工作区隔离",
+      "创建多张便笺，按内容实时搜索",
+      "仅保存在本机应用存储，保存失败时保留原文",
+      "复制便笺或确认删除，卸载插件后保留便笺"
+    ],
+    "compatibility": "千机 0.4.1 及以上",
+    "kind": "market",
+    "minHostVersion": "0.4.1",
+    "usage": "从「工具 → 便笺板」新建便笺。输入即自动保存在本机，切换工作区后显示该工作区的便笺。搜索关键词即可找回内容。",
+    "publishedAt": "2026-12-12",
+    "changelog": "支持按工作区保存便笺、全文查找、复制和删除确认。"
+  }
+}

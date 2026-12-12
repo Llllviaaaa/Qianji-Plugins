@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "name": "千机官方插件",
+  "items": [
+    {
+      "id": "markdown-table",
+      "name": "表格转换器",
+      "version": "1.0.0",
+      "description": "把从电子表格复制的单元格或 CSV 文本转成 Markdown 表格。先检查列和预览，再一键复制。",
+      "author": "千机",
+      "category": "文本工具",
+      "keywords": [
+        "表格",
+        "转换",
+        "CSV",
+        "TSV",
+        "Markdown",
+        "Excel",
+        "文档"
+      ],
+      "capabilities": [
+        "自动识别逗号和制表符，支持手动切换",
+        "识别引号内的逗号、双引号和换行",
+        "检查每行列数，转义竖线，保留前导零",
+        "在本机转换，可预览表格或直接复制 Markdown"
+      ],
+      "targets": [
+        "agent"
+      ],
+      "minHostVersion": "0.4.1",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/main/extensions/markdown-table",
+      "kind": "market",
+      "usage": "从「工具 → 表格转换器」打开，复制一块电子表格并粘贴，选择第一行是否为表头。核对下方预览后，点击「复制 Markdown」。",
+      "screenshots": [
+        "./screenshots/markdown-table.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "支持 CSV 和制表符分隔文本的解析、表头切换、预览和 Markdown 复制。",
+      "source": {
+        "type": "bundle",
+        "url": "./plugins/markdown-table.json",
+        "sha256": "76e538b7234ab1fff6868820ce168a0da66650a79a0cdd1c0109b7242096eb34"
+      }
+    },
+    {
+      "id": "quick-notes",
+      "name": "便笺板",
+      "version": "1.0.0",
+      "description": "随手记下当前项目的想法和待办，在工作台按工作区自动保存与查找。",
+      "author": "千机",
+      "category": "效率工具",
+      "keywords": [
+        "便笺",
+        "笔记",
+        "备忘录",
+        "临时",
+        "本地保存",
+        "复制",
+        "待办"
+      ],
+      "capabilities": [
+        "从「工具 → 便笺板」打开，按工作区隔离",
+        "创建多张便笺，按内容实时搜索",
+        "仅保存在本机应用存储，保存失败时保留原文",
+        "复制便笺或确认删除，卸载插件后保留便笺"
+      ],
+      "targets": [
+        "agent"
+      ],
+      "minHostVersion": "0.4.1",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/main/extensions/quick-notes",
+      "kind": "market",
+      "usage": "从「工具 → 便笺板」新建便笺。输入即自动保存在本机，切换工作区后显示该工作区的便笺。搜索关键词即可找回内容。",
+      "screenshots": [
+        "./screenshots/quick-notes.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "支持按工作区保存便笺、全文查找、复制和删除确认。",
+      "source": {
+        "type": "bundle",
+        "url": "./plugins/quick-notes.json",
+        "sha256": "7c1d6e4d5fc312b5688fa3e0123b831b3c2a5c63c086374f7f4cec5e541c8fbc"
+      }
+    },
+    {
+      "id": "text-workshop",
+      "name": "文本工坊",
+      "version": "1.0.0",
+      "description": "在工作台整理多行文本、校对字数和格式化 JSON，预览后再复制结果。",
+      "author": "千机",
+      "category": "文本工具",
+      "keywords": [
+        "文本",
+        "去重",
+        "排序",
+        "清理",
+        "字数",
+        "JSON",
+        "格式化"
+      ],
+      "capabilities": [
+        "从「工具 → 文本工坊」打开，不调用模型",
+        "逐行去重、排序、清除空行和行首尾空格",
+        "格式化或压缩 JSON，遇到错误保留输入",
+        "查看行数与字符数，复制结果或撤销替换"
+      ],
+      "targets": [
+        "agent"
+      ],
+      "minHostVersion": "0.4.1",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/main/extensions/text-workshop",
+      "kind": "market",
+      "usage": "在「工具 → 文本工坊」粘贴文本，选择去重、排序或 JSON 格式化。先核对预览，再复制结果或替换原文。",
+      "screenshots": [
+        "./screenshots/text-workshop.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "支持多行文本整理、JSON 格式化与压缩、字符统计和撤销替换。",
+      "source": {
+        "type": "bundle",
+        "url": "./plugins/text-workshop.json",
+        "sha256": "4b7074d66113384c21cf744f16aeeb043354b650b93451c02f52be0fa78d3935"
+      }
+    },
+    {
+      "id": "theme-night-harbor",
+      "name": "夜港",
+      "version": "1.0.0",
+      "description": "以海军蓝铺底，用雾蓝区分面板与输入框。薄荷青突出当前操作，琥珀色保留给提醒。",
+      "author": "千机",
+      "category": "主题",
+      "keywords": [
+        "主题",
+        "暗色",
+        "夜间",
+        "夜港",
+        "蓝色",
+        "深色"
+      ],
+      "capabilities": [
+        "深海蓝底色搭配低饱和青色高亮",
+        "独立调整代码区、对话气泡和浮层的明暗层次",
+        "覆盖 Agent 和 Bot 共用的颜色令牌，不改动字体和布局"
+      ],
+      "targets": [
+        "agent",
+        "bot"
+      ],
+      "minHostVersion": "0.4.1",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/main/extensions/theme-night-harbor",
+      "kind": "theme",
+      "usage": "在主题页选择「夜港」并启用。切换或停用后，千机会移除对应配色。",
+      "screenshots": [
+        "./screenshots/theme-night-harbor.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "加入深色夜港配色，调整正文、高亮、代码区与提醒的对比度。",
+      "source": {
+        "type": "bundle",
+        "url": "./plugins/theme-night-harbor.json",
+        "sha256": "e9c34f40b1228666529eadf65369405a5e6bcf6b2cc674fc3b244348d04146b9"
+      }
+    },
+    {
+      "id": "theme-porcelain",
+      "name": "青瓷",
+      "version": "1.0.0",
+      "description": "浅青灰侧栏衬着温白画布，墨绿标出链接和主要操作。适合白天阅读、整理资料和长文写作。",
+      "author": "千机",
+      "category": "主题",
+      "keywords": [
+        "主题",
+        "浅色",
+        "青瓷",
+        "墨绿",
+        "阅读",
+        "写作"
+      ],
+      "capabilities": [
+        "瓷白主画布、青灰侧栏和深松绿强调色",
+        "分层设计选中项、输入区、浮层和表格",
+        "覆盖 Agent 和 Bot 共用的颜色令牌，不改动字体和布局"
+      ],
+      "targets": [
+        "agent",
+        "bot"
+      ],
+      "minHostVersion": "0.4.1",
+      "sourceUrl": "https://github.com/Llllviaaaa/Qianji-Plugins/tree/main/extensions/theme-porcelain",
+      "kind": "theme",
+      "usage": "在主题页选择「青瓷」并启用。切换或停用后，千机会移除对应配色。",
+      "screenshots": [
+        "./screenshots/theme-porcelain.png"
+      ],
+      "publishedAt": "2026-12-12",
+      "changelog": "加入浅色青瓷配色，统一工作台、对话气泡、链接与状态色。",
+      "source": {
+        "type": "bundle",
+        "url": "./plugins/theme-porcelain.json",
+        "sha256": "700a6039ccdb865185c24c2f8a1bb4f8ea4e1237f282f645c62cd689cb37aeb5"
+      }
+    }
+  ]
+}
