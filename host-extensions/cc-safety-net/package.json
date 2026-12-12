@@ -1,0 +1,81 @@
+{
+  "name": "cc-safety-net",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "在工具执行前检查命令与受保护的文件路径，提示拦截原因。",
+  "author": "千机",
+  "keywords": [
+    "命令",
+    "安全",
+    "敏感路径",
+    "拦截",
+    "Safety",
+    "Net",
+    "DeepSeek Harness",
+    "cc-safety-net"
+  ],
+  "qianji": {
+    "id": "cc-safety-net",
+    "name": "执行前安全网",
+    "host": "./index.ts",
+    "inject": [
+      "tools"
+    ],
+    "provides": [
+      "ccSafetyNetPathPolicy"
+    ],
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "启用拦截",
+          "default": true
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "strict",
+            "paranoid"
+          ],
+          "title": "策略级别",
+          "default": "standard"
+        },
+        "allowPaths": {
+          "type": "string",
+          "title": "敏感文件名例外（每行一个精确路径）",
+          "default": ""
+        },
+        "denyPaths": {
+          "type": "string",
+          "title": "额外保护路径（每行一个文件或目录）",
+          "default": ""
+        },
+        "commandTools": {
+          "type": "string",
+          "title": "额外 Bash 工具名称（每行一个）",
+          "default": ""
+        }
+      }
+    },
+    "description": "在工具执行前检查命令与受保护的文件路径，提示拦截原因。",
+    "targets": [
+      "agent"
+    ]
+  },
+  "market": {
+    "kind": "market",
+    "category": "工具与安全",
+    "capabilities": [
+      "执行前检查",
+      "配置保护路径",
+      "切换检查策略"
+    ],
+    "minHostVersion": "0.4.2",
+    "usage": "从「扩展插件」打开执行前安全网的设置，选择检查策略并填写需要保护的路径。启用后在工具调用前自动检查。规则有覆盖范围，请继续使用千机原有的权限与确认机制。",
+    "changelog": "首次上架千机适配版，保留已有拦截规则。支持原生读取和 Ops 工具共用路径策略。",
+    "publishedAt": "2026-12-12"
+  },
+  "license": "MIT"
+}

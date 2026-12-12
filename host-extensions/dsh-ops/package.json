@@ -1,0 +1,62 @@
+{
+  "name": "dsh-ops",
+  "version": "0.2.1",
+  "type": "module",
+  "description": "按文件分配预览空间，批量查看工作区文件，标出搜索未覆盖的内容。",
+  "author": "千机",
+  "keywords": [
+    "Ops",
+    "文件",
+    "搜索",
+    "批读",
+    "预览",
+    "工作区",
+    "代码",
+    "DeepSeek Harness",
+    "dsh-ops"
+  ],
+  "qianji": {
+    "id": "dsh-ops",
+    "name": "高性能文件与检索",
+    "host": "./index.ts",
+    "inject": [
+      "tools"
+    ],
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "maxFiles": {
+          "type": "integer",
+          "title": "单次最多文件数",
+          "default": 12,
+          "minimum": 1,
+          "maximum": 40
+        },
+        "maxChars": {
+          "type": "integer",
+          "title": "单文件最大字符",
+          "default": 12000,
+          "minimum": 500,
+          "maximum": 80000
+        }
+      }
+    },
+    "description": "按文件分配预览空间，批量查看工作区文件，标出搜索未覆盖的内容。",
+    "targets": [
+      "agent"
+    ]
+  },
+  "market": {
+    "kind": "market",
+    "category": "开发工具",
+    "capabilities": [
+      "批量预览",
+      "按行读取",
+      "有范围限制的文本搜索"
+    ],
+    "minHostVersion": "0.4.2",
+    "usage": "在 Agent 会话中给出多个工作区内的文件名，让助手用 ops_read_many 批量预览。需要继续查找或按行读取时，可按需加载 ops-files。请留意跳过、截断和续读提示。工具只读，结果会进入模型上下文。",
+    "changelog": "调整批读配额，避免大文件占满预览空间。按原因统计跳过项，并将扩展检索工具改为按需加载。",
+    "publishedAt": "2026-12-12"
+  }
+}

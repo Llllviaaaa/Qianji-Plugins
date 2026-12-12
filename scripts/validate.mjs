@@ -25,13 +25,18 @@ function labels(values, key) {
 }
 
 export function validateManifest(data, id) {
-  const { qianji: q, market: m } = data;
+  const { qianji: q } = data;
   ensure(data.name === id && q?.id === id, "目录名、name、qianji.id 必须一致");
   ensure(["./client.ts", "./client.tsx"].includes(q.client), "必须声明 client.ts 或 client.tsx 入口");
   ensure(Object.keys(data).every(k => ["name", "version", "author", "description", "keywords", "qianji", "market", "license", "type"].includes(k))
     && (data.type === undefined || data.type === "module")
     && Object.keys(q).every(k => ["id", "name", "description", "targets", "contributes", "client"].includes(k)),
     "仅接受客户端插件，不支持 Host、权限、脚本、依赖或未知配置");
+  validateDetails(data);
+}
+
+export function validateDetails(data) {
+  const { qianji: q, market: m } = data;
   text(q.name, "qianji.name");
   text(data.author, "author");
   text(data.description, "description", 4096);

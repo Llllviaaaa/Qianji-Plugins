@@ -1,0 +1,49 @@
+{
+  "name": "dsh-mnemon",
+  "version": "0.2.2",
+  "type": "module",
+  "description": "按项目和空间整理记忆，查看每次回复引用的来源、版本与回执。",
+  "author": "千机",
+  "keywords": [
+    "Mnemon",
+    "空间",
+    "记忆",
+    "档案",
+    "回执",
+    "版本",
+    "来源",
+    "DeepSeek Harness",
+    "dsh-mnemon"
+  ],
+  "qianji": {
+    "id": "dsh-mnemon",
+    "name": "记忆系统",
+    "host": "./index.ts",
+    "client": "./client.tsx",
+    "inject": [
+      "hostInfo",
+      "sessions",
+      "tools",
+      "rpc",
+      "systemPrompt",
+      "ui"
+    ],
+    "targets": [
+      "agent"
+    ],
+    "description": "按项目和空间整理记忆，查看每次回复引用的来源、版本与回执。"
+  },
+  "market": {
+    "kind": "market",
+    "category": "记忆",
+    "capabilities": [
+      "配置记忆空间",
+      "保存回复草稿",
+      "核对引用来源"
+    ],
+    "minHostVersion": "0.4.2",
+    "usage": "从侧栏打开「记忆系统」，选择工作区与会话。点回复旁的存入按钮，检查草稿后确认保存。记忆在本地管理，启用注入后所选内容会随请求发给模型。可在页面管理来源、版本和使用范围。",
+    "changelog": "完全重复的已授权正文可改为引用，保留来源和版本信息。不同项目和不同授权范围仍独立。",
+    "publishedAt": "2026-12-12"
+  }
+}

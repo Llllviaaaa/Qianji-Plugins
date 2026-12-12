@@ -1,0 +1,77 @@
+{
+  "name": "billion-context",
+  "version": "0.3.2",
+  "type": "module",
+  "description": "把已完成的对话折叠成摘要，保留有效区间的原文还原入口。",
+  "author": "千机",
+  "keywords": [
+    "ACP",
+    "历史",
+    "长对话",
+    "折叠",
+    "摘要",
+    "还原",
+    "DeepSeek Harness",
+    "billion-context"
+  ],
+  "qianji": {
+    "id": "billion-context",
+    "name": "上下文压缩",
+    "host": "./index.ts",
+    "client": "./client.tsx",
+    "inject": [
+      "tools",
+      "rpc",
+      "sessions",
+      "systemPrompt",
+      "llm",
+      "agents",
+      "commands",
+      "ui"
+    ],
+    "targets": [
+      "agent"
+    ],
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "captureAttempts": {
+          "type": "boolean",
+          "title": "显示最近的模型请求计数",
+          "description": "仅在会话载入期间在内存保留请求大小估算、状态和服务适配器报告的用量，不记录请求或响应正文",
+          "default": true
+        },
+        "autoHintTokens": {
+          "type": "integer",
+          "title": "提示压缩的估算阈值",
+          "description": "会话文本估算超过该 token 数时，在系统提示里提醒模型考虑 compress",
+          "default": 80000,
+          "minimum": 8000,
+          "maximum": 2000000
+        },
+        "maxSpanChars": {
+          "type": "integer",
+          "title": "单次折叠最大字符",
+          "description": "单段折叠的会话消息序列化字符上限",
+          "default": 120000,
+          "minimum": 4000,
+          "maximum": 500000
+        }
+      }
+    },
+    "description": "把已完成的对话折叠成摘要，保留有效区间的原文还原入口。"
+  },
+  "market": {
+    "kind": "market",
+    "category": "上下文",
+    "capabilities": [
+      "查看上下文用量",
+      "按区间压缩",
+      "还原有效折叠"
+    ],
+    "minHostVersion": "0.4.2",
+    "usage": "在会话顶部打开「ACP Context」，先查看当前用量。请助手把已结束的任务折叠成摘要，需要时再还原。原生压缩覆盖的旧区间可能无法恢复。工作流参考 ranxianglei/billion-context 0.1.218。",
+    "changelog": "保留状态、压缩和还原三个常用工具，其余历史管理工具按需加载。标记原生压缩覆盖的记录。",
+    "publishedAt": "2026-12-12"
+  }
+}

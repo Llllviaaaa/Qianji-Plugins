@@ -1,0 +1,58 @@
+{
+  "name": "dsh-remote",
+  "version": "0.2.2",
+  "type": "module",
+  "description": "通过本机 OpenSSH 只读浏览远程目录，按文件名筛选并分批搜索文本。",
+  "author": "千机",
+  "keywords": [
+    "远程工作区",
+    "搜索",
+    "SSH",
+    "SFTP",
+    "只读",
+    "服务器",
+    "预览",
+    "DeepSeek Harness",
+    "dsh-remote"
+  ],
+  "qianji": {
+    "id": "dsh-remote",
+    "name": "远程工作区",
+    "host": "./index.ts",
+    "client": "./client.tsx",
+    "targets": [
+      "agent"
+    ],
+    "inject": [
+      "rpc",
+      "ui"
+    ],
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "workspaces": {
+          "type": "string",
+          "title": "只读 SSH 工作区",
+          "description": "每项填写 用户@主机[:端口] /远程根目录，多项用英文分号分隔。例如：dev@build.example /srv/project; ops@staging.example:2222 /srv/docs。使用系统 OpenSSH 和已验证的 known_hosts，不读取 SSH 配置别名。",
+          "default": "",
+          "maxLength": 8192
+        }
+      }
+    },
+    "description": "通过本机 OpenSSH 只读浏览远程目录，按文件名筛选并分批搜索文本。"
+  },
+  "market": {
+    "kind": "market",
+    "category": "开发工具",
+    "capabilities": [
+      "只读 SFTP",
+      "分批检索",
+      "按行预览"
+    ],
+    "minHostVersion": "0.4.2",
+    "usage": "先在插件设置中添加主机和目录，确保本机已配置 OpenSSH、公钥认证和已核验的主机密钥。点击侧栏「远程工作区」，选择目标，打开面板后再确认访问。文本搜索每批最多读取 32 个文件，每个文件只查前 64 KiB 的完整行。",
+    "changelog": "支持按文件名缩小正文搜索范围。显示扫描进度，可继续搜索下一批并从结果跳到对应行。",
+    "publishedAt": "2026-12-12"
+  },
+  "license": "MIT"
+}
